@@ -1,0 +1,106 @@
+{
+  "id": "canvasser-tracking-platform-overview",
+  "title": "Canvasser Tracking Platform Overview",
+  "videoUrl": "/videos/canvasser-tracking-platform-overview.mp4",
+  "transcriptStatus": "success",
+  "summary": [
+    "Walkthrough of a canvassing app: door hangers with photo proof, map territories and marketplace jobs, plus a worker payout backend—the speaker uses it in-house; tracking distribution and Stripe payouts are the main goals."
+  ],
+  "transcript": [
+    {
+      "startSeconds": 0,
+      "endSeconds": 9,
+      "text": "Alright, so, this is the app right here, the webpage, you can kind of get the sense of what it does just watching the homepage."
+    },
+    {
+      "startSeconds": 9,
+      "endSeconds": 20,
+      "text": "Like, this is the idea, where a door hanger puts something on a door, snaps a picture of it, and then the system stores the picture, and basically pays them out."
+    },
+    {
+      "startSeconds": 20,
+      "endSeconds": 38,
+      "text": "You can kind of go to a map, select the area for, draw out the area for them to, to map out, and then they go in and, and, you know, target these homes, and put the door hangers on the homes, the app tracks it, and then they get paid for the door, door hanger."
+    },
+    {
+      "startSeconds": 38,
+      "endSeconds": 49,
+      "text": "Now, a home page has a place for the canvasser to sign up, get started, this, and then, basically this is, this is probably good to attract the canvassers."
+    },
+    {
+      "startSeconds": 49,
+      "endSeconds": 55,
+      "text": "It looks good, on the canvasser side. I'm not really, I'm not doing this for another business or an app to sell."
+    },
+    {
+      "startSeconds": 55,
+      "endSeconds": 61,
+      "text": "I'm just using it, for my own company. I've tried to use this guy, but he has constraints on getting the actual canvasser."
+    },
+    {
+      "startSeconds": 61,
+      "endSeconds": 70,
+      "text": "So, it's a good idea, but you need more execution on the hiring part, and that's, that's what's going wrong here, I think."
+    },
+    {
+      "startSeconds": 70,
+      "endSeconds": 82,
+      "text": "So, this is good too, I like this. so, basically that's it. The next page is, you select your Business Canvasser, Affiliate, the main thing is Business and Canvasser now, Affiliate, I guess that makes sense."
+    },
+    {
+      "startSeconds": 82,
+      "endSeconds": 94,
+      "text": "but for, for what we're doing, you know, we really want to use it, for our own business, so I already have a Login, I have a Login already, I'll try to take you to the next page, and see if it works."
+    },
+    {
+      "startSeconds": 94,
+      "endSeconds": 99,
+      "text": "Okay, so this is, this is pulling up the map, and I've already been playing with it, but this is basically the map."
+    },
+    {
+      "startSeconds": 99,
+      "endSeconds": 113,
+      "text": "You know, if we wanted to add, add another location, let's see, I guess I've got to click on this pin, and then you can draw out an area, and then, then we go to continue, Yeah."
+    },
+    {
+      "startSeconds": 113,
+      "endSeconds": 124,
+      "text": "Down, block A, whatever, area 2, and then, let's see, do you need, no, I don't need any of that crap."
+    },
+    {
+      "startSeconds": 124,
+      "endSeconds": 139,
+      "text": "So we're going to do our own, when, I don't know if a date, is really important either, but you can kind of get the general functionality of it, Only place to add Canvas or Instructions, Instructions to Canvas, Single Family Homes, we'll only select those, but that's good to have that, Let's see, Main"
+    },
+    {
+      "startSeconds": 139,
+      "endSeconds": 161,
+      "text": "Shipping Office, you know, we might put our address in here, whatever it is, 4020 Northeast, I probably have to put this on here, this is kind of cool where it loads it, and then we go here, and then Post to Marketplace, Day-to-Day, of course, yeah, I guess we have Post it to Marketplace, let's see what"
+    },
+    {
+      "startSeconds": 161,
+      "endSeconds": 171,
+      "text": "it does, View on Map, Post it to Marketplace, and then and we have That, that is posted on our, on our area."
+    },
+    {
+      "startSeconds": 171,
+      "endSeconds": 179,
+      "text": "We have our campaign set up here, Messages, I don't know what that is. I don't really, I don't know if I need that functionality."
+    },
+    {
+      "startSeconds": 179,
+      "endSeconds": 188,
+      "text": "I mainly need just this, and then I need the back end. of, of them to be able to go in and get paid on the back end."
+    },
+    {
+      "startSeconds": 188,
+      "endSeconds": 205,
+      "text": "and that's basically, basically what it is. so I hope that kind of gives you an idea of what the app that I want to build, just for, we're pretty good at hiring, so I think I can solve that constraint, and then, but we need the tool for the canvassers to go out, track them."
+    },
+    {
+      "startSeconds": 205,
+      "endSeconds": 218,
+      "text": "That's the hardest part with getting people to put out door hangers is that, is to track them, and then if this app, you know, connected to Stripe and automatically paid them daily, you know, it's a win-win for us and them."
+    }
+  ]
+}
