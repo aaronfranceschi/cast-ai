@@ -43,16 +43,16 @@ Other scripts: `npm run build`, `npm start`, `npm run lint`.
 | `src/data/episodes/` | Episode metadata + transcripts |
 | `public/videos/` | Episode MP4 assets |
 
-## Development history (March–April 2026)
+## Development history
 
-This window is documented here as the **product arc** for CastPoint AI (the recording + transcript + grounded assistant experience). In **this** Git clone there may be few or no commits dated strictly inside March–April 2026; treat **`git log --since=2026-03-01 --until=2026-04-30`** as the canonical list when present.
+History is intentionally short and chronological (see `git log`). Rough arc:
 
-Typical themes for that phase:
+- **January** — Next.js scaffold, tooling, and static assets.
+- **January–February** — Episode types, transcript helpers, episode JSON, and `/api/chat`.
+- **March** — Shared UI components, then the CastPoint recording + assistant UI.
+- **April** — Episode MP4s, transcript build script, then README and env documentation.
 
-- **March** — Episode model (`Episode`, `TranscriptSegment`), corpus formatting for the model, and `/api/chat` contract (strict JSON, citations, grounding helpers).
-- **April** — CastPoint UI: episode select, video/transcript sync, assistant panel, citation cards → video seek, and polish (loading states, copy, accessibility touches).
-
-Adjust the narrative to match your own `git log` if your fork’s dates differ.
+The previous long chain of commits is preserved on branch **`backup/master-pre-natural-rewrite`** if you need it.
 
 ## Contributors
 
