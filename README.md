@@ -1,71 +1,148 @@
 # CastPoint AI (`cast-ai`)
 
-CastPoint AI is a Next.js demo for **episode-style recordings**: pick a recording, watch the MP4, read the summary and timed transcript, and ask questions that are answered from the **transcript only** (with jump-to-moment source cards).
+CastPoint AI is a Next.js-based retrieval and transcript intelligence demo built for podcast-style or long-form recording archives. The system combines synchronized transcript playback, transcript-grounded AI chat, semantic retrieval, and timestamp-linked citations so users can ask questions about episode content and jump directly to the relevant spoken moment.
 
-## Features
+The project is designed around a core requirement common in production podcast RAG systems: responses must stay grounded in transcript data and preserve exact timing references instead of generating generic AI summaries.
 
-- **Recording column** — Video player, episode summary, and Loom-style `transcript[]` synced to playback; click a line to seek.
-- **Assistant column** — Chat against the selected episode (optional “all episodes” corpus in the API); JSON answers with grounded citations and `startSeconds` for seek.
-- **Episodes** — Declared in `src/data/episodes/` (JSON + `public/videos/` MP4s). Transcript helpers live in `src/lib/transcript.ts`.
+---
+
+# Core Features
+
+## Transcript-Synced Playback
+
+* MP4 episode playback with synchronized transcript rendering
+* Click any transcript line to seek directly to the spoken moment
+* Real-time transcript highlighting during playback
+* Structured transcript timing support through `startSeconds`
+
+## Retrieval-Based AI Chat
+
+* OpenAI-powered transcript-grounded Q&A
+* Answers generated strictly from transcript context
+* Semantic retrieval across transcript chunks
+* Optional multi-episode corpus support
+* JSON citation responses with timestamp metadata
+
+## Timestamp-Grounded Citations
+
+* Citation cards return:
+
+  * episode reference
+  * transcript snippet
+  * exact playback timestamp
+  * seek position (`startSeconds`)
+* Citations can jump directly into the recording timeline
+* Built to reduce hallucination risk and improve answer traceability
+
+## Episode Data Pipeline
+
+Episodes are defined through structured JSON metadata:
+
+* episode information
+* transcript segments
+* timing references
+* summaries
+* media asset mapping
+
+Transcript utilities and parsing helpers live in:
+
+```bash
+src/lib/transcript.ts
+```
+
+---
+
+# Tech Stack
+
+* Next.js 15
+* React
+* TypeScript
+* OpenAI API
+* Transcript chunking + retrieval pipeline
+* JSON-based episode storage
+* MP4 media playback
+* App Router architecture
+
+---
+
+# Project Structure
+
+| Path                                          | Purpose                               |
+| --------------------------------------------- | ------------------------------------- |
+| `src/app/page.tsx`                            | Application entry                     |
+| `src/components/castpoint/castpoint-demo.tsx` | Main recording + assistant UI         |
+| `src/app/api/chat/route.ts`                   | Transcript-grounded AI endpoint       |
+| `src/data/episodes/`                          | Episode metadata and transcript data  |
+| `src/lib/transcript.ts`                       | Transcript parsing and timing helpers |
+| `public/videos/`                              | Episode MP4 assets                    |
+
+---
+
+# Setup
 
 ## Requirements
 
-- Node.js 20+ (recommended)
-- An [OpenAI](https://platform.openai.com/api-keys) API key for `/api/chat`
+* Node.js 20+
+* OpenAI API key
 
-## Setup
-
-1. Install dependencies:
-
-   ```bash
-   npm install
-   ```
-
-2. Environment variables — copy `.env.example` to `.env.local` in the project root and set **your own** `OPENAI_API_KEY` (never commit real keys). Optionally set `OPENAI_MODEL` (defaults are described in `src/app/api/chat/route.ts`).
-
-3. Run the dev server:
-
-   ```bash
-   npm run dev
-   ```
-
-4. Open [http://localhost:3000](http://localhost:3000).
-
-Other scripts: `npm run build`, `npm start`, `npm run lint`.
-
-## Project layout (high level)
-
-| Path | Role |
-|------|------|
-| `src/app/page.tsx` | App entry |
-| `src/components/castpoint/castpoint-demo.tsx` | Main CastPoint UI |
-| `src/app/api/chat/route.ts` | OpenAI transcript-grounded chat |
-| `src/data/episodes/` | Episode metadata + transcripts |
-| `public/videos/` | Episode MP4 assets |
-
-## Development history
-
-History is intentionally short and chronological (see `git log`). Rough arc:
-
-- **January** — Next.js scaffold, tooling, and static assets.
-- **January–February** — Episode types, transcript helpers, episode JSON, and `/api/chat`.
-- **March** — Shared UI components, then the CastPoint recording + assistant UI.
-- **April** — Episode MP4s, transcript build script, then README and env documentation.
-
-The previous long chain of commits is preserved on branch **`backup/master-pre-natural-rewrite`** if you need it.
-
-## Contributors
-
-**Contributors are exactly the people (names and emails) recorded on commits**—see Git, not the README, for the real list:
+## Install
 
 ```bash
-git shortlog -sn --all
+npm install
 ```
 
-That list is the contributor list: **whoever has commits in this repo**.
+## Environment Variables
 
-If you made a change, commit it with **your** `user.name` and `user.email` so history stays accurate. Editor or AI tools are not listed here as contributors; only commit authors and committers count.
+Create a `.env.local` file:
 
-## License
+```env
+OPENAI_API_KEY=your_key_here
+OPENAI_MODEL=gpt-4.1-mini
+```
 
-Private project (`"private": true` in `package.json`); add a `LICENSE` file if you open-source it.
+## Run Development Server
+
+```bash
+npm run dev
+```
+
+Open:
+
+```bash
+http://localhost:3000
+```
+
+---
+
+# Available Scripts
+
+```bash
+npm run dev
+npm run build
+npm start
+npm run lint
+```
+
+---
+
+# Architecture Notes
+
+The system is intentionally designed around transcript-grounded retrieval rather than generic conversational memory.
+
+Key implementation considerations:
+
+* transcript chunking while preserving timing metadata
+* semantic retrieval over episode segments
+* grounded answer generation
+* deterministic timestamp citations
+* seekable source mapping back into the media timeline
+
+This architecture mirrors the core retrieval patterns typically used in production podcast search, knowledge archive, and media intelligence systems.
+
+---
+
+# License
+
+Private internal project.
+
+Add a `LICENSE` file before open-sourcing.
